@@ -66,17 +66,23 @@ A live GPU utilization screenshot was not captured during training. Subsequent G
 
 *Recorded training loss across 20 steps for full fine-tuning, LoRA, QLoRA and Unsloth LoRA using Qwen2.5-0.5B-Instruct.*
 
+Full fine-tuning showed the largest reduction in training loss, while the adapter-based methods showed more gradual reductions. These short runs do not establish model convergence.
+
 ### GPU Resource Comparison
 
 ![GPU resource comparison](evidence/gpu-resource-comparison.png)
 
 *Measured peak allocated GPU memory and execution time across the four Qwen2.5-0.5B-Instruct smoke tests.*
 
+Full fine-tuning consumed the most GPU memory. Unsloth LoRA recorded the lowest peak allocation, while TRL LoRA completed training fastest. This illustrates the resource and runtime trade-offs in the tested environment.
+
 ### Model Evaluation
 
 ![Model evaluation](evidence/model-evaluation.png)
 
 *Qwen3-1.7B LoRA evaluation on 100 synthetic held-out samples: 39% baseline versus 50% adapted exact-match accuracy, an improvement of 11 percentage points.*
+
+LoRA improved exact-match performance from 39 to 50 correct responses out of 100. This improvement is limited to synthetic evaluation samples and has not been validated on external benchmarks.
 
 ## Cost Modeling
 
