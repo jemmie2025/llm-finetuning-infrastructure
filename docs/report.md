@@ -192,7 +192,31 @@ PyTorch 2.10.0+cu126 and Torchvision 0.25.0+cu126
 were excluded because their CUDA-specific versions
 could not be checked through PyPI.
 
-No security fixes were applied.
+No security fixes were applied to the Unsloth environment.
+
+### Transformers Upgrade and Security Audit
+
+Audit date: 2026-12-01.
+Audit tool: pip-audit 2.10.1.
+
+| Metric | Before | After |
+|---|---:|---:|
+| Transformers version | 4.52.4 | 5.10.0 |
+| Reported findings | 24 | 0 |
+| Unique CVEs | 17 | 0 |
+
+The isolated upgrade passed installation, dependency consistency
+and basic import checks. The targeted audit reported a 100%
+reduction in vulnerability findings.
+
+PyTorch was not installed. Training compatibility was not tested,
+and transitive dependencies were outside the targeted audit scope.
+The original experimental dependencies remain unchanged.
+
+Audit evidence:
+
+- [Before upgrade](../results/transformers-audit-before.json)
+- [After upgrade](../results/transformers-audit-after.json)
 
 ### Remediation Recommendations
 
@@ -202,7 +226,7 @@ and filesystem access. Adopt compatible patched releases
 where available and monitor upstream advisories where
 no fixed release is listed.
 
-Reported fixes are recommendations, not applied remediation.
+Reported fixes remain recommendations for the original training environments.
 
 ### Assessment Scope
 

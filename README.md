@@ -1,8 +1,6 @@
 # LLM Fine-Tuning Smoke Tests and QLoRA Cost Modeling
 
-GPU-based validation of LoRA, QLoRA and full fine-tuning,
-comparative assessment of TRL and Unsloth, and 7B QLoRA
-infrastructure cost estimation.
+GPU-based smoke tests for LoRA, QLoRA and full fine-tuning, comparison of TRL and Unsloth, and estimated infrastructure costs for 7B QLoRA training.
 
 ## Technology Stack
 
@@ -101,6 +99,13 @@ LoRA improved exact-match performance from 39 to 50 correct responses out of 100
 Advisory identifiers, severity ratings and reported fixes
 are documented in the technical report.
 
+### Transformers Upgrade Test
+
+An isolated upgrade from Transformers 4.52.4 to 5.10.0 reduced reported vulnerability findings from 24 to zero (17 unique CVEs before the upgrade). Installation, dependency consistency and basic import checks passed.
+
+- [Before upgrade audit](results/transformers-audit-before.json)
+- [After upgrade audit](results/transformers-audit-after.json)
+
 ## Limitations
 
 - Training runs validate execution, not model convergence.
@@ -108,7 +113,7 @@ are documented in the technical report.
 - Non-finite gradient norms were observed in all four 0.5B training runs.
 - Evaluation was limited to synthetic held-out samples.
 - 7B QLoRA training costs are modeled estimates rather than measured expenses.
-- Identified security vulnerabilities have not been remediated.
+- The Transformers upgrade was tested in isolation. Original training dependencies remain unchanged, and training compatibility and other dependency vulnerabilities remain unaddressed.
 
 ## Validation
 
