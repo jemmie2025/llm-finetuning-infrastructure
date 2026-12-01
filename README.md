@@ -58,6 +58,8 @@ Evaluation used greedy decoding and strict exact matching.
 
 *NVIDIA Tesla T4 GPU environment used for fine-tuning experiments in Google Colab. Captured while idle.*
 
+A live GPU utilization screenshot was not captured during training. Subsequent GPU access was limited by Google Colab resource availability. The retained screenshot confirms the GPU environment, while the saved training logs and JSON metrics provide evidence of training execution, runtime and peak allocated GPU memory.
+
 ### Training Loss Curves
 
 ![Training loss curves](evidence/training-loss-curves.png)
