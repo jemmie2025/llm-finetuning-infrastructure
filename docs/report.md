@@ -50,8 +50,13 @@ parameter updates. Unsloth consumed slightly less
 GPU memory but required longer execution time.
 
 Different dependency versions and training optimizations
-limit direct performance attribution. Two non-finite
-gradient norms were observed during Unsloth training.
+limit direct performance attribution.
+
+Non-finite gradient norms were observed in all four
+0.5B training runs: four in full fine-tuning, three in
+TRL LoRA, three in TRL QLoRA and two in Unsloth LoRA.
+All four runs completed 20 training steps and recorded
+finite final training losses and parameter updates.
 
 ## Decision Matrix
 
