@@ -50,6 +50,32 @@ The Qwen3-1.7B LoRA evaluation used 100 synthetic held-out samples.
 
 Evaluation used greedy decoding and strict exact matching.
 
+## Visual Evidence
+
+### GPU Environment
+
+![NVIDIA Tesla T4](evidence/gpu-environment.png)
+
+*NVIDIA Tesla T4 GPU environment used for fine-tuning experiments in Google Colab. Captured while idle.*
+
+### Training Loss Curves
+
+![Training loss curves](evidence/training-loss-curves.png)
+
+*Recorded training loss across 20 steps for full fine-tuning, LoRA, QLoRA and Unsloth LoRA using Qwen2.5-0.5B-Instruct.*
+
+### GPU Resource Comparison
+
+![GPU resource comparison](evidence/gpu-resource-comparison.png)
+
+*Measured peak allocated GPU memory and execution time across the four Qwen2.5-0.5B-Instruct smoke tests.*
+
+### Model Evaluation
+
+![Model evaluation](evidence/model-evaluation.png)
+
+*Qwen3-1.7B LoRA evaluation on 100 synthetic held-out samples: 39% baseline versus 50% adapted exact-match accuracy, an improvement of 11 percentage points.*
+
 ## Cost Modeling
 
 - 30 estimated 7B QLoRA training cost scenarios across five GPUs.
@@ -71,7 +97,7 @@ are documented in the technical report.
 
 - Training runs validate execution, not model convergence.
 - Framework comparisons are constrained by differences in dependency versions and training optimizations.
-- Two non-finite gradient norms were observed during Unsloth training.
+- Non-finite gradient norms were observed in all four 0.5B training runs.
 - Evaluation was limited to synthetic held-out samples.
 - 7B QLoRA training costs are modeled estimates rather than measured expenses.
 - Identified security vulnerabilities have not been remediated.
